@@ -2,6 +2,31 @@
 import { describe, it, expect} from "vitest";
 //import { GameError, GameResult, Guess, Hangman } from "./Hangman";
 
+export class Hangman {
+
+    private constructor(public readonly secretWord: string, public readonly trials: number) {}
+
+    static startGame(param: { secretWord: string; trials: number }) {
+        return new Hangman(param.secretWord, param.trials);
+    }
+
+    tryTo(guess: Guess) {
+        return new Hangman(this.secretWord, this.trials - 1);
+    }
+
+    isOver() {
+        return this.trials == 1;
+    }
+}
+
+export class Guess {
+
+    private constructor(public readonly letter: string) {}
+
+    static letter(letter: string) {
+        return new Guess(letter);
+    }
+}
 
 describe("Hangman machine", () => {
 
@@ -9,7 +34,7 @@ describe("Hangman machine", () => {
         return Hangman.startGame({secretWord, trials})
     }
 
-    it.skip("finishes the game when all trials are consumed", () => {
+    it("finishes the game when all trials are consumed", () => {
         let game = startGame("p", 1)
         game = game.tryTo(Guess.letter('a'))
         expect(game.isOver()).toBe(true)
