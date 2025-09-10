@@ -19,14 +19,10 @@ export class Hangman {
     tryTo(guess: Guess): Hangman {
         if(this.isOver())
             return this;
-
-        if(guess.letter.length !== 1) {
-            const newGame = new Hangman(this.secretWord, this.trials, this.usedLetters);
-            newGame.gameError = GameError.MultipleLettersNotAllowed;
-            return newGame;
+        if(this.hasTheTryMoreThanOneLetter(guess)) {
+            return this.buildHangmanGameWithMultipleLettersNotAllowedError();
         }
-        this.usedLetters.push(guess);
-        return new Hangman(this.secretWord, this.trials - 1, this.usedLetters);
+        return this.buildHangmanGameWithNewState(guess);
     }
 
     isOver() {
@@ -53,11 +49,11 @@ export class Hangman {
     }
 
     isMisconfigured(): boolean {
-         if (this.trials <= 0){
+         if (this.isZeroOrNegativeTrialsNumber()){
              this.gameError = GameError.TrialsMustBePositive;
              return true;
          }
-         else if(this.secretWord.length === 0) {
+         else if(this.isSecretWordEmpty()) {
              this.gameError = GameError.SecretWordMustHaveAtLeastOneLetter;
              return true;
          }
@@ -68,12 +64,35 @@ export class Hangman {
         return this.gameError;
     }
 
+    private buildHangmanGameWithMultipleLettersNotAllowedError() {
+        const newGame = new Hangman(this.secretWord, this.trials, this.usedLetters);
+        newGame.gameError = GameError.MultipleLettersNotAllowed;
+        return newGame;
+    }
+
+    private buildHangmanGameWithNewState(guess: Guess) {
+        this.usedLetters.push(guess);
+        return new Hangman(this.secretWord, this.trials - 1, this.usedLetters);
+    }
+
     private isSecretWordRevealed() {
         return this.revealedSecret() === this.secretWord;
     }
 
     private isTrialsOver() {
         return this.trials == 0;
+    }
+
+    private isSecretWordEmpty() {
+        return this.secretWord.length === 0;
+    }
+
+    private isZeroOrNegativeTrialsNumber() {
+        return this.trials <= 0;
+    }
+
+    private hasTheTryMoreThanOneLetter(guess: Guess) {
+        return guess.letter.length !== 1;
     }
 }
 
