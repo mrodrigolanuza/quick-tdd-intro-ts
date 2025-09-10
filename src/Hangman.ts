@@ -10,7 +10,7 @@ export class Hangman {
         this.usedLetters = usedLetters;
     }
 
-    static startGame(param: { secretWord: string; trials: number }) {
+    static startGame(param: { secretWord: string; trials: number }): Hangman {
         const secretWord = param.secretWord === null ? "" : param.secretWord;
         const trials = param.trials < 0 ? 0 : param.trials;
         return new Hangman(secretWord, trials, []);
@@ -22,15 +22,13 @@ export class Hangman {
         if(this.hasTheTryMoreThanOneLetter(guess)) {
             return this.buildHangmanGameWithMultipleLettersNotAllowedError();
         }
-        if(!/^[a-zA-Z]$/.test(guess.letter)) {
-            const newGame = new Hangman(this.secretWord, this.trials, this.usedLetters);
-            newGame.gameError = GameError.InvalidCharacter;
-            return newGame;
+        if(this.isInvalidCharacter(guess)) {
+            return this.buildHangmanGameWithInvalidCharacterError();
         }
         return this.buildHangmanGameWithNewState(guess);
     }
 
-    isOver() {
+    isOver(): boolean {
         return  this.isMisconfigured() ||
                 this.isTrialsOver() ||
                 this.isSecretWordRevealed();
@@ -69,34 +67,44 @@ export class Hangman {
         return this.gameError;
     }
 
-    private buildHangmanGameWithMultipleLettersNotAllowedError() {
+    private buildHangmanGameWithInvalidCharacterError(): Hangman {
+        const newGame = new Hangman(this.secretWord, this.trials, this.usedLetters);
+        newGame.gameError = GameError.InvalidCharacter;
+        return newGame;
+    }
+
+    private isInvalidCharacter(guess: Guess): boolean {
+        return !/^[a-zA-Z]$/.test(guess.letter);
+    }
+
+    private buildHangmanGameWithMultipleLettersNotAllowedError(): Hangman {
         const newGame = new Hangman(this.secretWord, this.trials, this.usedLetters);
         newGame.gameError = GameError.MultipleLettersNotAllowed;
         return newGame;
     }
 
-    private buildHangmanGameWithNewState(guess: Guess) {
+    private buildHangmanGameWithNewState(guess: Guess): Hangman {
         this.usedLetters.push(guess);
         return new Hangman(this.secretWord, this.trials - 1, this.usedLetters);
     }
 
-    private isSecretWordRevealed() {
+    private isSecretWordRevealed(): boolean {
         return this.revealedSecret() === this.secretWord;
     }
 
-    private isTrialsOver() {
+    private isTrialsOver(): boolean {
         return this.trials == 0;
     }
 
-    private isSecretWordEmpty() {
+    private isSecretWordEmpty(): boolean {
         return this.secretWord.length === 0;
     }
 
-    private isZeroOrNegativeTrialsNumber() {
+    private isZeroOrNegativeTrialsNumber(): boolean {
         return this.trials <= 0;
     }
 
-    private hasTheTryMoreThanOneLetter(guess: Guess) {
+    private hasTheTryMoreThanOneLetter(guess: Guess): boolean {
         return guess.letter.length !== 1;
     }
 }
