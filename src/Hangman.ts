@@ -2,7 +2,6 @@ export class Hangman {
     public readonly secretWord;
     public readonly trials;
     private usedLetters: Guess[];
-    private gameError: GameError;
 
     private constructor(secretWord: string, trials: number,  usedLetters: Guess[]) {
         this.secretWord = secretWord;
@@ -59,15 +58,10 @@ export class Hangman {
 
     problem(): GameError {
         if (this.trials <= 0)
-        {
-            this.gameError = GameError.TrialsMustBePositive;
-            return this.gameError;
-        }
+            return GameError.TrialsMustBePositive;
 
-        if(this.secretWord.length === 0) {
-            this.gameError = GameError.SecretWordMustHaveAtLeastOneLetter;
-            return this.gameError;
-        }
+        if(this.secretWord.length === 0)
+            return GameError.SecretWordMustHaveAtLeastOneLetter;
 
         return GameError.NoGameErrors;
     }
