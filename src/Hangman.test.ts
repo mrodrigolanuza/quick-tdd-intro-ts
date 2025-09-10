@@ -57,7 +57,7 @@ describe("Hangman machine", () => {
         expect(game.revealedSecret()).toEqual("_a_")
     })
 
-    it.skip("can't play a game with wrong arguments", () => {
+    it("can't play a game with wrong arguments", () => {
         let game = startGame("cat", -7)
         expect(game.isOver()).toBe(true)
         expect(game.isMisconfigured()).toBe(true)
