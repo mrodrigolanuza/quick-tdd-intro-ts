@@ -41,12 +41,10 @@ export class Hangman {
     revealedSecret(): string {
         const revealedLetters = this.usedLetters.filter(usedLetter => this.secretWord.includes(usedLetter.letter));
         let revealed = "";
-        for (let i = 0; i < this.secretWord.length; i++) {
-            if (revealedLetters.find(usedLetter => usedLetter.letter === this.secretWord[i])) {
-                revealed += this.secretWord[i];
-            } else {
-                revealed += "_";
-            }
+        for (let index = 0; index < this.secretWord.length; index++) {
+            revealed += revealedLetters.find(revealedLetter => revealedLetter.letter === this.secretWord[index])
+                                                                   ? this.secretWord[index]
+                                                                   : "_";
         }
         return revealed;
     }
