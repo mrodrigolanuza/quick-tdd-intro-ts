@@ -46,4 +46,5 @@ export class Guess {
 
 export class GameResult {
     static PlayerWins = new GameResult();
+    static PlayerLoses = new GameResult();
 }
