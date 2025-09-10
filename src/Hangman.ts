@@ -35,7 +35,12 @@ export class Hangman {
     }
 
     result(): GameResult {
-        return GameResult.PlayerWins;
+        if(this.isTrialsOver())
+            return GameResult.PlayerLoses;
+        else if(this.isSecretWordRevealed())
+            return GameResult.PlayerWins;
+        else
+            return GameResult.Ongoing;
     }
 
     availableTrials(): number {

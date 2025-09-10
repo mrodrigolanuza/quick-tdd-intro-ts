@@ -1,6 +1,5 @@
 import {describe, expect, it} from "vitest";
 import {GameError, GameResult, Guess, Hangman} from "./Hangman.ts";
-//import { GameError, GameResult, Guess, Hangman } from "./Hangman";
 
 describe("Hangman machine", () => {
 
@@ -95,7 +94,7 @@ describe("Hangman machine", () => {
         expect(game.availableTrials()).toEqual(5)
     })
 
-    it.skip("allows for the game to continue after an invalid trial", () => {
+    it("allows for the game to continue after an invalid trial", () => {
         let game = startGame("cat", 5)
         game = game.tryTo(Guess.letter('1'))
         game = game.tryTo(Guess.letter('a'))
