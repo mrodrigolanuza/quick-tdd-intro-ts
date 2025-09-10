@@ -1,32 +1,6 @@
-
-import { describe, it, expect} from "vitest";
+import {describe, expect, it} from "vitest";
+import {Guess, Hangman} from "./Hangman.ts";
 //import { GameError, GameResult, Guess, Hangman } from "./Hangman";
-
-export class Hangman {
-
-    private constructor(public readonly secretWord: string, public readonly trials: number) {}
-
-    static startGame(param: { secretWord: string; trials: number }) {
-        return new Hangman(param.secretWord, param.trials);
-    }
-
-    tryTo(guess: Guess) {
-        return new Hangman(this.secretWord, this.trials - 1);
-    }
-
-    isOver() {
-        return this.trials == 1;
-    }
-}
-
-export class Guess {
-
-    private constructor(public readonly letter: string) {}
-
-    static letter(letter: string) {
-        return new Guess(letter);
-    }
-}
 
 describe("Hangman machine", () => {
 
