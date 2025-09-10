@@ -22,6 +22,10 @@ export class Hangman {
         return this.isTrialsOver() || this.isSecretWordRevealed();
     }
 
+    result(): GameResult {
+        return GameResult.PlayerWins;
+    }
+
     private isSecretWordRevealed() {
         return this.secretWord.includes(this.usedLetters[0].letter);
     }
@@ -33,10 +37,13 @@ export class Hangman {
 
 export class Guess {
 
-    private constructor(public readonly letter: string) {
-    }
+    private constructor(public readonly letter: string) {}
 
     static letter(letter: string) {
         return new Guess(letter);
     }
+}
+
+export class GameResult {
+    static PlayerWins = new GameResult();
 }
