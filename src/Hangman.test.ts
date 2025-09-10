@@ -26,7 +26,7 @@ describe("Hangman machine", () => {
         expect(game.isOver()).toBe(true)
     })
 
-    it.skip("knows when the player wins", () => {
+    it("knows when the player wins", () => {
         let game = startGame("p", 5)
         game = game.tryTo(Guess.letter('p'))
         expect(game.result()).toEqual(GameResult.PlayerWins)
