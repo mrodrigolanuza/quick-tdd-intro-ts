@@ -37,6 +37,19 @@ export class Hangman {
     private isTrialsOver() {
         return this.trials == 0;
     }
+
+    revealedSecret(): string {
+        const revealedLetters = this.usedLetters.filter(usedLetter => this.secretWord.includes(usedLetter.letter));
+        let revealed = "";
+        for (let i = 0; i < this.secretWord.length; i++) {
+            if (revealedLetters.find(usedLetter => usedLetter.letter === this.secretWord[i])) {
+                revealed += this.secretWord[i];
+            } else {
+                revealed += "_";
+            }
+        }
+        return revealed;
+    }
 }
 
 export class Guess {
