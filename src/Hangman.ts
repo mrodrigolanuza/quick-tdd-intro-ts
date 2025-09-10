@@ -22,6 +22,11 @@ export class Hangman {
         if(this.hasTheTryMoreThanOneLetter(guess)) {
             return this.buildHangmanGameWithMultipleLettersNotAllowedError();
         }
+        if(!/^[a-zA-Z]$/.test(guess.letter)) {
+            const newGame = new Hangman(this.secretWord, this.trials, this.usedLetters);
+            newGame.gameError = GameError.InvalidCharacter;
+            return newGame;
+        }
         return this.buildHangmanGameWithNewState(guess);
     }
 
@@ -116,4 +121,5 @@ export class GameError {
     static TrialsMustBePositive = new GameError();
     static SecretWordMustHaveAtLeastOneLetter = new GameError();
     static MultipleLettersNotAllowed = new GameError();
+    static InvalidCharacter = new GameError();
 }
