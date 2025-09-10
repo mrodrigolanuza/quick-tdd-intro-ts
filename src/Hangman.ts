@@ -19,8 +19,15 @@ export class Hangman {
     }
 
     isOver() {
-        return this.trials == 0 ||
-            this.secretWord.includes(this.usedLetters[0].letter);
+        return this.isTrialsOver() || this.isSecretWordRevealed();
+    }
+
+    private isSecretWordRevealed() {
+        return this.secretWord.includes(this.usedLetters[0].letter);
+    }
+
+    private isTrialsOver() {
+        return this.trials == 0;
     }
 }
 
