@@ -16,7 +16,10 @@ export class Hangman {
         return new Hangman(secretWord, trials, []);
     }
 
-    tryTo(guess: Guess) {
+    tryTo(guess: Guess): Hangman {
+        if(this.isOver())
+            return this;
+
         this.usedLetters.push(guess);
         return new Hangman(this.secretWord, this.trials - 1, this.usedLetters);
     }
@@ -36,7 +39,7 @@ export class Hangman {
     }
 
     private isSecretWordRevealed() {
-        return this.secretWord.includes(this.usedLetters[0].letter);
+        return this.revealedSecret() === this.secretWord;
     }
 
     private isTrialsOver() {
