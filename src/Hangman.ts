@@ -26,6 +26,10 @@ export class Hangman {
         return GameResult.PlayerWins;
     }
 
+    availableTrials(): number {
+        return 4;
+    }
+
     private isSecretWordRevealed() {
         return this.secretWord.includes(this.usedLetters[0].letter);
     }
