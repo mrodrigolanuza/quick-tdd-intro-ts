@@ -70,7 +70,7 @@ describe("Hangman machine", () => {
         expect(game.problem()).toBe(GameError.SecretWordMustHaveAtLeastOneLetter)
     })
 
-    it.skip("does not alter a game that is already over", () => {
+    it("does not alter a game that is already over", () => {
         let game = startGame("cat", 1)
         game = game.tryTo(Guess.letter('a'))
         game = game.tryTo(Guess.letter('b'))
