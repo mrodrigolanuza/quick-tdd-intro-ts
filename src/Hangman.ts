@@ -2,6 +2,7 @@ export class Hangman {
     public readonly secretWord;
     public readonly trials;
     private usedLetters: Guess[];
+    private gameError: GameError;
 
     private constructor(secretWord: string, trials: number,  usedLetters: Guess[]) {
         this.secretWord = secretWord;
@@ -10,7 +11,10 @@ export class Hangman {
     }
 
     static startGame(param: { secretWord: string; trials: number }) {
-        return new Hangman(param.secretWord, param.trials, []);
+
+        const secretWord = param.secretWord === null ? "" : param.secretWord;
+        const trials = param.trials < 0 ? 0 : param.trials;
+        return new Hangman(secretWord, trials, []);
     }
 
     tryTo(guess: Guess) {
@@ -19,7 +23,9 @@ export class Hangman {
     }
 
     isOver() {
-        return this.isTrialsOver() || this.isSecretWordRevealed();
+        return  this.isMisconfigured() ||
+                this.isTrialsOver() ||
+                this.isSecretWordRevealed();
     }
 
     result(): GameResult {
@@ -27,7 +33,7 @@ export class Hangman {
     }
 
     availableTrials(): number {
-        return 4;
+        return this.trials;
     }
 
     private isSecretWordRevealed() {
@@ -46,6 +52,25 @@ export class Hangman {
                   : "_")
               .join("");
     }
+
+    isMisconfigured(): boolean {
+        return this.problem() != GameError.NoGameErrors;
+    }
+
+    problem(): GameError {
+        if (this.trials <= 0)
+        {
+            this.gameError = GameError.TrialsMustBePositive;
+            return this.gameError;
+        }
+
+        if(this.secretWord.length === 0) {
+            this.gameError = GameError.SecretWordMustHaveAtLeastOneLetter;
+            return this.gameError;
+        }
+
+        return GameError.NoGameErrors;
+    }
 }
 
 export class Guess {
@@ -61,4 +86,10 @@ export class GameResult {
     static PlayerWins = new GameResult();
     static PlayerLoses = new GameResult();
     static Ongoing = new GameResult();
+}
+
+export class GameError {
+    static NoGameErrors = new GameError();
+    static TrialsMustBePositive = new GameError();
+    static SecretWordMustHaveAtLeastOneLetter = new GameError();
 }

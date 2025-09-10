@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {GameResult, Guess, Hangman} from "./Hangman.ts";
+import {GameError, GameResult, Guess, Hangman} from "./Hangman.ts";
 //import { GameError, GameResult, Guess, Hangman } from "./Hangman";
 
 describe("Hangman machine", () => {
