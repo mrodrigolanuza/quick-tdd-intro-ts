@@ -2,6 +2,7 @@ export class Hangman {
     public readonly secretWord;
     public readonly trials;
     private readonly usedLetters: Guess[];
+    private gameError: GameError = GameError.NoGameErrors;
 
     private constructor(secretWord: string, trials: number,  usedLetters: Guess[]) {
         this.secretWord = secretWord;
@@ -19,6 +20,11 @@ export class Hangman {
         if(this.isOver())
             return this;
 
+        if(guess.letter.length !== 1) {
+            const newGame = new Hangman(this.secretWord, this.trials, this.usedLetters);
+            newGame.gameError = GameError.MultipleLettersNotAllowed;
+            return newGame;
+        }
         this.usedLetters.push(guess);
         return new Hangman(this.secretWord, this.trials - 1, this.usedLetters);
     }
@@ -47,17 +53,19 @@ export class Hangman {
     }
 
     isMisconfigured(): boolean {
-        return this.problem() != GameError.NoGameErrors;
+         if (this.trials <= 0){
+             this.gameError = GameError.TrialsMustBePositive;
+             return true;
+         }
+         else if(this.secretWord.length === 0) {
+             this.gameError = GameError.SecretWordMustHaveAtLeastOneLetter;
+             return true;
+         }
+         return false;
     }
 
     problem(): GameError {
-        if (this.trials <= 0)
-            return GameError.TrialsMustBePositive;
-
-        if(this.secretWord.length === 0)
-            return GameError.SecretWordMustHaveAtLeastOneLetter;
-
-        return GameError.NoGameErrors;
+        return this.gameError;
     }
 
     private isSecretWordRevealed() {
@@ -88,4 +96,5 @@ export class GameError {
     static NoGameErrors = new GameError();
     static TrialsMustBePositive = new GameError();
     static SecretWordMustHaveAtLeastOneLetter = new GameError();
+    static MultipleLettersNotAllowed = new GameError();
 }
