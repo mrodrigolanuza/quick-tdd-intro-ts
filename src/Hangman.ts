@@ -1,7 +1,7 @@
 export class Hangman {
     public readonly secretWord;
     public readonly trials;
-    private usedLetters: Guess[];
+    private readonly usedLetters: Guess[];
 
     private constructor(secretWord: string, trials: number,  usedLetters: Guess[]) {
         this.secretWord = secretWord;
@@ -10,7 +10,6 @@ export class Hangman {
     }
 
     static startGame(param: { secretWord: string; trials: number }) {
-
         const secretWord = param.secretWord === null ? "" : param.secretWord;
         const trials = param.trials < 0 ? 0 : param.trials;
         return new Hangman(secretWord, trials, []);
@@ -38,14 +37,6 @@ export class Hangman {
         return this.trials;
     }
 
-    private isSecretWordRevealed() {
-        return this.revealedSecret() === this.secretWord;
-    }
-
-    private isTrialsOver() {
-        return this.trials == 0;
-    }
-
     revealedSecret(): string {
         return this.secretWord
               .split("")
@@ -67,6 +58,14 @@ export class Hangman {
             return GameError.SecretWordMustHaveAtLeastOneLetter;
 
         return GameError.NoGameErrors;
+    }
+
+    private isSecretWordRevealed() {
+        return this.revealedSecret() === this.secretWord;
+    }
+
+    private isTrialsOver() {
+        return this.trials == 0;
     }
 }
 
