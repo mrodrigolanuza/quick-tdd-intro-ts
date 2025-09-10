@@ -1,18 +1,26 @@
 export class Hangman {
+    public readonly secretWord;
+    public readonly trials;
+    private usedLetters: Guess[];
 
-    private constructor(public readonly secretWord: string, public readonly trials: number) {
+    private constructor(secretWord: string, trials: number,  usedLetters: Guess[]) {
+        this.secretWord = secretWord;
+        this.trials = trials;
+        this.usedLetters = usedLetters;
     }
 
     static startGame(param: { secretWord: string; trials: number }) {
-        return new Hangman(param.secretWord, param.trials);
+        return new Hangman(param.secretWord, param.trials, []);
     }
 
     tryTo(guess: Guess) {
-        return new Hangman(this.secretWord, this.trials - 1);
+        this.usedLetters.push(guess);
+        return new Hangman(this.secretWord, this.trials - 1, this.usedLetters);
     }
 
     isOver() {
-        return this.trials == 0;
+        return this.trials == 0 ||
+            this.secretWord.includes(this.usedLetters[0].letter);
     }
 }
 
